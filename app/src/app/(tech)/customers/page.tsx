@@ -50,9 +50,14 @@ export default async function CustomersPage({ searchParams }: PageProps<"/custom
           <Eyebrow>{company.business_name}</Eyebrow>
           <h1 className="mt-1 text-2xl">All pools</h1>
         </div>
-        <ButtonLink href="/customers/new" className="shrink-0 px-4 text-sm">
-          Add pool
-        </ButtonLink>
+        <div className="flex shrink-0 gap-2">
+          <ButtonLink href="/customers/import" variant="secondary" className="px-4 text-sm">
+            Import
+          </ButtonLink>
+          <ButtonLink href="/customers/new" className="px-4 text-sm">
+            Add pool
+          </ButtonLink>
+        </div>
       </div>
 
       <form className="mt-5" role="search">

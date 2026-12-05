@@ -60,3 +60,37 @@ export async function logEvent({
     console.error("[events] insert threw", name, cause);
   }
 }
+
+/**
+ * Records many events in one round trip.
+ *
+ * A bulk import would otherwise fire one insert per pool, so a 60-pool paste
+ * would spend sixty round trips measuring itself. Same never-throw contract as
+ * `logEvent`.
+ */
+export async function logEvents(
+  events: {
+    name: EventName;
+    companyId: string;
+    techId?: string | null;
+    customerId?: string | null;
+    props?: Record<string, string | number | boolean | null>;
+  }[],
+): Promise<void> {
+  if (events.length === 0) return;
+  try {
+    const supabase = await createClient();
+    const { error } = await supabase.from("app_events").insert(
+      events.map((e) => ({
+        name: e.name,
+        company_id: e.companyId,
+        tech_id: e.techId ?? null,
+        customer_id: e.customerId ?? null,
+        props: e.props ?? {},
+      })),
+    );
+    if (error) console.error("[events] bulk insert failed", error.message);
+  } catch (cause) {
+    console.error("[events] bulk insert threw", cause);
+  }
+}
