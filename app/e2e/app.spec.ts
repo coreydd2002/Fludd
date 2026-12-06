@@ -24,3 +24,8 @@ test("an invitation link is public and survives a dead token", async ({ page }) 
   expect(res?.status()).toBeLessThan(500);
   await expect(page).not.toHaveURL(/\/login/);
 });
+
+test("the import screen is not reachable signed out", async ({ page }) => {
+  await page.goto("/customers/import");
+  await expect(page).toHaveURL(/\/login/);
+});
